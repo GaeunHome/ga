@@ -61,7 +61,9 @@ answer = [1, 2, 1]
 
 ```
 ga/
-├── ga.py           # 基因演算法主程式
+├── src/
+│   └── ga.py           # 基因演算法主程式（含 12 組測試題目）
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -69,5 +71,8 @@ ga/
 ## 執行方式
 
 ```bash
-python ga.py
+pip install -r requirements.txt
+python src/ga.py
 ```
+
+每題的最短總時間會印在畫面上，並附加寫入執行目錄下的 `results.txt`（重複執行會累加，需要時請先刪除）。

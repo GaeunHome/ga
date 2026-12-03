@@ -169,3 +169,10 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# 執行結果
+results.txt
+
+# OS
+.DS_Store
+Thumbs.db
