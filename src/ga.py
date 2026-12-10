@@ -62,12 +62,11 @@ class GeneticAlgorithm:
         total_time = sum(student_times[student, task] for task, student in enumerate(individual))
         return 1 / total_time  # Minimize total time, so fitness is inverse
 
-    def _selection(self, population: List[List[int]], fitness_scores: List[float], student_times: np.ndarray) -> List[int]:
+    def _selection(self, population: List[List[int]], fitness_scores: List[float]) -> List[int]:
         """
         Use tournament selection to choose parents for crossover.
         :param population: Current population
         :param fitness_scores: Fitness scores for each individual
-        :param student_times: Time required for each student to complete each task
         :return: Selected parent
         """
         # TODO: Use tournament selection to choose parents based on fitness scores
@@ -106,7 +105,6 @@ class GeneticAlgorithm:
         :return: Mutated individual
         """
         # TODO: Implement the mutation operation to randomly modify genes
-        individual = list(individual)  # 複製一份再改，避免改到族群裡（含菁英）的同一個 list
         for i in range(len(individual)):
             if random.random() < self.mutation_rate:
                 individual[i] = random.randint(0, M - 1)
@@ -159,13 +157,13 @@ class GeneticAlgorithm:
 
             if self.elitism:
                 best_idx = np.argmax(fitness_scores)
-                best_individual = list(population[best_idx])  # 複製，菁英才不會被之後的交配、突變改掉
+                best_individual = population[best_idx]
                 best_fitness = fitness_scores[best_idx]
                 new_population.append(best_individual)
 
             while len(new_population) < self.pop_size:
-                parent1 = self._selection(population, fitness_scores, student_times)
-                parent2 = self._selection(population, fitness_scores, student_times)
+                parent1 = self._selection(population, fitness_scores)
+                parent2 = self._selection(population, fitness_scores)
                 child1, child2 = self._crossover(parent1, parent2, M)
                 new_population.extend([self._mutate(child1, M), self._mutate(child2, M)])
 
